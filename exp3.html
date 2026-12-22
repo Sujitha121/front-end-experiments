@@ -1,0 +1,628 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect With Me | Sujitha</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f1e8;
+    color: #49382f;
+    line-height: 1.7;
+}
+
+header {
+    background: #fffdf9;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 15px #6d4c3915;
+}
+
+header h1 {
+    color: #76513d;
+    font-size: 27px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #634b3e;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #ad7954;
+}
+
+.hero {
+    min-height: 420px;
+    padding: 65px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg,#e9d8c5,#f6eadb,#e7d8c9);
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero .tag {
+    color: #98704e;
+    font-weight: bold;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h2 {
+    color: #553b2d;
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+.hero h2 span {
+    color: #a77954;
+}
+
+.hero img {
+    width: 290px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 7px solid white;
+    box-shadow: 0 12px 30px #5b3e2b26;
+}
+
+.btn {
+    display: inline-block;
+    background: #805a42;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: .3s;
+    margin-top: 12px;
+}
+
+.btn:hover {
+    background: #543a2d;
+    transform: translateY(-3px);
+}
+
+.section {
+    padding: 65px 9%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #76513d;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #917a68;
+    margin-bottom: 30px;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    text-align: left;
+}
+
+.about-content img {
+    width: 100%;
+    max-width: 340px;
+    border-radius: 18px;
+}
+
+.about-content div {
+    flex: 1;
+}
+
+.about-content h3 {
+    color: #805a42;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.form-section {
+    background: #eee3d6;
+    padding: 75px 6%;
+}
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.form-heading h2 {
+    font-size: 36px;
+    color: #634431;
+    margin-bottom: 10px;
+}
+
+.form-container {
+    max-width: 850px;
+    margin: auto;
+    background: #fffdf9;
+    padding: 40px;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px #76513d1c;
+}
+
+fieldset {
+    border: 1px solid #dfcbb8;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 28px;
+    background: #fffaf4;
+}
+
+legend {
+    padding: 7px 17px;
+    background: #805a42;
+    color: white;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.form-group.full {
+    grid-column: 1/-1;
+}
+
+label {
+    font-weight: 600;
+    color: #674c3b;
+    margin-bottom: 8px;
+}
+
+input,select,textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dbc8b5;
+    border-radius: 9px;
+    background: white;
+    font-family: inherit;
+    font-size: 14px;
+    color: #49382f;
+    outline: none;
+}
+
+input:focus,select:focus,textarea:focus {
+    border-color: #a77954;
+    box-shadow: 0 0 0 3px #a779541c;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.choice-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 8px;
+}
+
+.choice {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.choice input {
+    width: auto;
+    accent-color: #805a42;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.submit-btn,.reset-btn {
+    padding: 13px 35px;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn {
+    background: #805a42;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #543a2d;
+}
+
+.reset-btn {
+    background: #e8d9c9;
+    color: #634431;
+}
+
+.reset-btn:hover {
+    background: #d7c3ad;
+}
+
+#successMessage {
+    display: none;
+    background: #e5f1e3;
+    color: #38613c;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 22px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.contact-image {
+    width: 100%;
+    max-width: 700px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin-top: 25px;
+}
+
+footer {
+    background: #503a2e;
+    color: white;
+    text-align: center;
+    padding: 28px;
+}
+
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 45px 6%;
+    }
+
+    .hero h2 {
+        font-size: 35px;
+    }
+
+    .hero img {
+        width: 230px;
+        height: 250px;
+    }
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full {
+        grid-column: auto;
+    }
+
+    fieldset {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Personal Space</h1>
+    <nav aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#connect">Connect With Me</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="tag">WELCOME TO MY PERSONAL SPACE</p>
+        <h2>Hello, I'm <span>Sujitha</span></h2>
+        <p>A passionate student who loves learning, exploring technology and connecting with interesting people.</p>
+        <p>I'd love to know more about you. Fill out my connection form and let's connect!</p>
+        <a href="#connect" class="btn">Connect With Me</a>
+    </div>
+
+    <figure>
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+        alt="Portrait of a young woman">
+    </figure>
+</section>
+
+<section id="about" class="section">
+    <h2>Get to Know Me</h2>
+    <p class="subtitle">A little introduction about myself</p>
+
+    <article class="about-content">
+        <figure>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+            alt="Person working on a laptop">
+        </figure>
+
+        <div>
+            <h3>About Me</h3>
+            <p>I am a student interested in technology, web development and creative design. I enjoy learning new things and improving my skills every day.</p>
+            <p>I believe sharing ideas, building connections and working together help us grow and achieve more.</p>
+            <a href="#connect" class="btn">Let's Connect</a>
+        </div>
+    </article>
+</section>
+
+<section id="connect" class="form-section">
+
+    <div class="form-heading">
+        <h2>Get to Know Me / Connect With Me</h2>
+        <p>I'd love to know more about you! Please share your details below.</p>
+    </div>
+
+    <form class="form-container" id="connectForm">
+
+        <fieldset>
+            <legend>01. Personal Details</legend>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="fullname">Full Name *</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth *</label>
+                    <input type="date" id="dob" name="dob" required>
+                </div>
+
+                <div class="form-group full">
+                    <label>Gender *</label>
+                    <div class="choice-group">
+                        <label class="choice"><input type="radio" name="gender" value="Female" required> Female</label>
+                        <label class="choice"><input type="radio" name="gender" value="Male"> Male</label>
+                        <label class="choice"><input type="radio" name="gender" value="Other"> Other</label>
+                        <label class="choice"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>02. Contact Information</legend>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter phone number" pattern="[0-9+\-\s]{7,15}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city" name="city" placeholder="Enter your city" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country</label>
+                    <select id="country" name="country">
+                        <option value="">Select Country</option>
+                        <option>India</option>
+                        <option>USA</option>
+                        <option>UK</option>
+                        <option>Canada</option>
+                        <option>Australia</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" placeholder="Enter your address"></textarea>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>03. Professional / Academic Details</legend>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="institution">Institution / Organization</label>
+                    <input type="text" id="institution" name="institution" placeholder="Enter institution name">
+                </div>
+
+                <div class="form-group">
+                    <label for="designation">Designation</label>
+                    <input type="text" id="designation" name="designation" placeholder="Student / Employee">
+                </div>
+
+                <div class="form-group full">
+                    <label for="study">Area of Study</label>
+                    <select id="study" name="study">
+                        <option value="">Select your area</option>
+                        <option>Computer Science</option>
+                        <option>Information Technology</option>
+                        <option>Engineering</option>
+                        <option>Business Administration</option>
+                        <option>Arts and Science</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>04. My Interests</legend>
+            <div class="form-group">
+                <label>Select your areas of interest</label>
+                <div class="choice-group">
+                    <label class="choice"><input type="checkbox" name="interests" value="Technology"> Technology</label>
+                    <label class="choice"><input type="checkbox" name="interests" value="Sports"> Sports</label>
+                    <label class="choice"><input type="checkbox" name="interests" value="Music"> Music</label>
+                    <label class="choice"><input type="checkbox" name="interests" value="Travel"> Travel</label>
+                    <label class="choice"><input type="checkbox" name="interests" value="Photography"> Photography</label>
+                    <label class="choice"><input type="checkbox" name="interests" value="Reading"> Reading</label>
+                    <label class="choice"><input type="checkbox" name="interests" value="Art"> Art & Design</label>
+                </div>
+            </div>
+
+            <div class="form-group" style="margin-top:22px">
+                <label for="skills">Your Skills</label>
+                <textarea id="skills" name="skills" placeholder="Mention your skills..."></textarea>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>05. Purpose of Contact</legend>
+            <div class="form-group">
+                <label>Why would you like to connect?</label>
+                <div class="choice-group">
+                    <label class="choice"><input type="radio" name="purpose" value="Collaboration"> Collaboration</label>
+                    <label class="choice"><input type="radio" name="purpose" value="Project Discussion"> Project Discussion</label>
+                    <label class="choice"><input type="radio" name="purpose" value="Networking"> Networking</label>
+                    <label class="choice"><input type="radio" name="purpose" value="General Enquiry"> General Enquiry</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>06. Additional Information</legend>
+            <div class="form-group">
+                <label for="message">Message / Introduction</label>
+                <textarea id="message" name="message" placeholder="Tell me something about yourself..."></textarea>
+            </div>
+        </fieldset>
+
+        <div class="form-buttons">
+            <button type="submit" class="submit-btn">Submit Form ✓</button>
+            <button type="reset" class="reset-btn">Reset Form ↻</button>
+        </div>
+
+        <div id="successMessage" role="status" aria-live="polite">
+            🎉 Thank you! Your form has been submitted successfully!
+        </div>
+
+    </form>
+</section>
+
+<section id="contact" class="section">
+    <h2>Let's Stay Connected</h2>
+    <p class="subtitle">Thank you for visiting my personal website!</p>
+
+    <figure>
+        <img class="contact-image"
+        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1000"
+        alt="People connecting and working together">
+    </figure>
+
+    <p style="margin-top:20px">
+        Email: <a href="mailto:example@gmail.com" style="color:#805a42">example@gmail.com</a>
+    </p>
+
+    <a href="#home" class="btn">Back to Top ↑</a>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 Sujitha | My Personal Website</p>
+    <p>Created using HTML5, CSS and JavaScript.</p>
+</footer>
+
+<script>
+const form = document.getElementById("connectForm");
+const successMessage = document.getElementById("successMessage");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+    }
+
+    successMessage.style.display = "block";
+
+    successMessage.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    form.reset();
+});
+
+form.addEventListener("reset", function() {
+    successMessage.style.display = "none";
+});
+</script>
+
+</body>
+</html>
