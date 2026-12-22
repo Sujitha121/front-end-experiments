@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Personal Portfolio</title>
+
+    <style>
+
+        /* GENERAL STYLING */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fff9fc;
+            color: #49384b;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 3px 15px #be78a01f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            color: #c35b91;
+            font-size: 28px;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #634b61;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d45d9a;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            min-height: 570px;
+            padding: 75px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 45px;
+            background: linear-gradient(
+                135deg,
+                #ffe4f0,
+                #f1e5ff,
+                #fff0f6
+            );
+        }
+
+        .hero-content {
+            max-width: 570px;
+        }
+
+        .welcome {
+            color: #bd528b;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero h2 {
+            font-size: 50px;
+            margin: 15px 0;
+            color: #503c55;
+            line-height: 1.2;
+        }
+
+        .hero h2 span {
+            color: #cf5997;
+        }
+
+        .hero h3 {
+            font-size: 25px;
+            color: #87638d;
+            margin-bottom: 15px;
+        }
+
+        .profile img {
+            width: 320px;
+            height: 370px;
+            object-fit: cover;
+            border-radius: 48% 48% 20px 20px;
+            border: 8px solid white;
+            box-shadow: 0 15px 35px #a05b8c33;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-block;
+            background: #cf5997;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            margin: 12px 8px 0 0;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #a83e78;
+            transform: translateY(-4px);
+        }
+
+        .outline {
+            background: white;
+            color: #bd528b;
+            border: 2px solid #cf5997;
+        }
+
+        /* COMMON SECTIONS */
+
+        .section {
+            padding: 80px 9%;
+            text-align: center;
+        }
+
+        .section h2 {
+            font-size: 35px;
+            color: #a7477e;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #927d91;
+            margin-bottom: 40px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            text-align: left;
+            gap: 45px;
+            margin-top: 35px;
+        }
+
+        .about-content figure,
+        .about-content div {
+            flex: 1;
+        }
+
+        .about-content img {
+            width: 100%;
+            border-radius: 22px;
+            box-shadow: 0 10px 25px #965f8726;
+        }
+
+        .about-content h3 {
+            color: #c0528c;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            margin-bottom: 15px;
+        }
+
+        /* SKILLS SECTION */
+
+        .skills {
+            background: #fff0f7;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 35px 22px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #be78a01f;
+            transition: 0.3s;
+            border-bottom: 4px solid #e9a4c8;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .skill-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            color: #bd528b;
+            margin-bottom: 10px;
+        }
+
+        /* PROJECTS SECTION */
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            text-align: left;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px #be78a01f;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 23px;
+        }
+
+        .project-info h3 {
+            color: #bd528b;
+            margin-bottom: 10px;
+        }
+
+        .project-info a {
+            display: inline-block;
+            color: #bd528b;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 12px;
+        }
+
+        .project-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* ASIDE SECTION */
+
+        aside {
+            background: linear-gradient(
+                120deg,
+                #f6ddeb,
+                #eee3fa
+            );
+            padding: 55px 10%;
+            text-align: center;
+        }
+
+        aside h2 {
+            color: #a7477e;
+            margin-bottom: 12px;
+            font-size: 30px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact {
+            background: #fff8fc;
+        }
+
+        .contact-box {
+            background: white;
+            max-width: 520px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px #be78a021;
+            text-align: left;
+        }
+
+        .contact-box p {
+            margin: 14px 0;
+        }
+
+        .contact-box a {
+            color: #bd528b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #65435f;
+            color: white;
+            text-align: center;
+            padding: 28px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 50px 6%;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .profile img {
+                width: 230px;
+                height: 270px;
+            }
+
+            .about-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .skill-container,
+            .project-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 55px 6%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SEMANTIC HEADER -->
+
+    <header>
+
+        <h1>My Portfolio</h1>
+
+        <!-- SEMANTIC NAVIGATION -->
+
+        <nav aria-label="Main Navigation">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- SEMANTIC MAIN -->
+
+    <main>
+
+        <!-- HOME SECTION -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-content">
+
+                <p class="welcome">
+                    HELLO, WELCOME TO MY WEBSITE
+                </p>
+
+                <h2>Hi, I'm <span>Sujitha</span></h2>
+
+                <h3>Aspiring Web Developer</h3>
+
+                <p>
+                    I love creating beautiful websites and
+                    learning new technologies. Welcome to my
+                    personal portfolio!
+                </p>
+
+                <a href="#about" class="btn">
+                    Explore More
+                </a>
+
+                <a href="#contact" class="btn outline">
+                    Contact Me
+                </a>
+
+            </div>
+
+            <figure class="profile">
+
+                <img
+                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+                    alt="Profile portrait">
+
+            </figure>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+
+        <section id="about" class="about section">
+
+            <h2>About Me</h2>
+
+            <article class="about-content">
+
+                <figure>
+
+                    <img
+                        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+                        alt="Person working on a laptop">
+
+                </figure>
+
+                <div>
+
+                    <h3>Who Am I?</h3>
+
+                    <p>
+                        I am a student interested in web development
+                        and technology. I enjoy learning new skills
+                        and creating attractive websites.
+                    </p>
+
+                    <p>
+                        My goal is to become a skilled web developer
+                        and build creative digital experiences.
+                    </p>
+
+                    <a href="#skills" class="btn">
+                        My Skills
+                    </a>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- SKILLS SECTION -->
+
+        <section id="skills" class="skills section">
+
+            <h2>My Skills</h2>
+
+            <p class="subtitle">
+                Technologies I am learning
+            </p>
+
+            <div class="skill-container">
+
+                <article class="skill-card">
+
+                    <div class="skill-icon">🌐</div>
+
+                    <h3>HTML</h3>
+
+                    <p>
+                        Creating the structure of web pages.
+                    </p>
+
+                </article>
+
+                <article class="skill-card">
+
+                    <div class="skill-icon">🎨</div>
+
+                    <h3>CSS</h3>
+
+                    <p>
+                        Designing attractive web pages.
+                    </p>
+
+                </article>
+
+                <article class="skill-card">
+
+                    <div class="skill-icon">💻</div>
+
+                    <h3>JavaScript</h3>
+
+                    <p>
+                        Making websites interactive.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECTS SECTION -->
+
+        <section id="projects" class="projects section">
+
+            <h2>My Projects</h2>
+
+            <p class="subtitle">
+                Some of my creative work
+            </p>
+
+            <div class="project-container">
+
+                <article class="project-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+                        alt="Web development workspace">
+
+                    <div class="project-info">
+
+                        <h3>Personal Website</h3>
+
+                        <p>
+                            A personal portfolio created using
+                            HTML and CSS.
+                        </p>
+
+                        <a href="#home">
+                            View Project
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700"
+                        alt="Analytics dashboard">
+
+                    <div class="project-info">
+
+                        <h3>Web Design</h3>
+
+                        <p>
+                            A creative web design concept.
+                        </p>
+
+                        <a href="#home">
+                            View Project
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="project-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=700"
+                        alt="Website displayed on a computer">
+
+                    <div class="project-info">
+
+                        <h3>Creative Website</h3>
+
+                        <p>
+                            A simple and responsive website design.
+                        </p>
+
+                        <a href="#home">
+                            View Project
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SEMANTIC ASIDE -->
+
+        <aside>
+
+            <h2>My Interests</h2>
+
+            <p>
+                I enjoy coding, exploring technology,
+                designing websites, and learning new things.
+            </p>
+
+        </aside>
+
+        <!-- CONTACT SECTION -->
+
+        <section id="contact" class="contact section">
+
+            <h2>Contact Me</h2>
+
+            <p>
+                Feel free to connect with me!
+            </p>
+
+            <div class="contact-box">
+
+                <p>
+                    📧 Email:
+
+                    <a href="mailto:example@gmail.com">
+                        example@gmail.com
+                    </a>
+                </p>
+
+                <p>
+                    💻 GitHub:
+
+                    <a
+                        href="https://github.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Visit GitHub
+                    </a>
+                </p>
+
+                <p>
+                    🌐 LinkedIn:
+
+                    <a
+                        href="https://www.linkedin.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Visit LinkedIn
+                    </a>
+                </p>
+
+            </div>
+
+            <a href="#home" class="btn">
+                Back to Top ↑
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- SEMANTIC FOOTER -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 Sujitha | My Personal Portfolio
+        </p>
+
+        <p>
+            Designed with HTML5 and CSS3
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Welcome message
+
+        window.addEventListener("load", function () {
+            console.log("Welcome to my personal portfolio!");
+        });
+
+        // Navigation interaction
+
+        document.querySelectorAll("nav a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                console.log("You clicked: " + link.textContent);
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
+
